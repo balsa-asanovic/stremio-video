@@ -614,6 +614,11 @@ function ShellVideo(options) {
                             ipc.send('mpv-set-gpu-video-processing', gpuProcessing);
                         }
 
+                        // Frame rate matching
+                        if (typeof commandArgs.frameRateMatching === 'boolean') {
+                            ipc.send('mpv-set-frame-rate-matching', commandArgs.frameRateMatching);
+                        }
+
                         // Video output
                         var videoOutput = commandArgs.platform === 'windows' ? (commandArgs.videoMode === null ? 'gpu-next' : 'gpu') : 'libmpv';
                         ipc.send('mpv-set-prop', ['vo', videoOutput]);
